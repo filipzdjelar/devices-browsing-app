@@ -1,22 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Overview
+
+This app is a small **Next.js (App Router) + TypeScript** demo that consumes the public API from `https://restful-api.dev/`.
+
+It demonstrates:
+
+- Server-side data fetching in App Router `page.tsx` (no `useEffect` fetching)
+- Simple, reusable table UI components
+- Friendly handling of slow/upstream failures (including **HTTP 504 Gateway Timeout**) with a Retry button
+- Route-level loading UIs (`loading.tsx`)
 
 ## Getting Started
 
-First, run the development server:
+Install deps and run the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Routes
+
+- **`/`**: Product list (table)
+- **`/product/[id]`**: Single product details (key/value table)
+
+## Data Fetching (Next.js “recommended” approach)
+
+Data fetching is done **server-side** inside the route `page.tsx` files using `fetch()`:
+
+- `src/app/page.tsx` fetches all products (`/objects`)
+- `src/app/product/[id]/page.tsx` fetches a single product (`/objects/:id`)
+
+Both use:
+
+- **`next: { revalidate: 60 }`**: cache + revalidate roughly every 60 seconds (good default for public demo data)
+- Route-level loading UI:
+  - `src/app/loading.tsx` (reused for all routes)
+
+## Error Handling (including 504)
+
+The app explicitly handles:
+
+- **HTTP 504 Gateway Timeout**: shows a clear message + **Retry**
+- Other non-2xx responses: shows status + message
+- Network failures: shows a “Network error” message
+
+Retry/refresh is implemented via a small client component:
+
+- `src/app/components/RetryButton.tsx` calls `router.refresh()` to re-run the server fetch.
+
+## UI / Component Structure
+
+Shared layout:
+
+- `src/app/layout.tsx`: wraps all pages, includes the shared header and centered content width
+- `src/app/components/Header.tsx`: shared header/nav
+
+Navigation helpers:
+
+- `src/app/components/BackButton.tsx`: back button on product details (uses `router.back()` + Home link fallback)
+
+Product UI:
+
+- `src/app/components/products/ProductsTable.tsx`: table for the list page
+- `src/app/components/products/ProductDetails.tsx`: details view for a single product
+
+Reusable UI primitives:
+
+- `src/app/components/ui/SimpleTable.tsx`: generic table component
+
+Types:
+
+- `src/app/interfaces/device.ts`: `Device` interface with flexible `data?: Record<string, string> | null`
+
+## Notes
+
+- The external API’s `data` shape is not guaranteed. We treat it as an unstructured record and render it safely as key/value pairs.
+
+## Production build
+
+```bash
+npm run build
+npm start
+```
 
 ## Learn More
 
