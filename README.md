@@ -1,3 +1,5 @@
+
+
 ## Overview
 
 This app is a small **Next.js (App Router) + TypeScript** demo that consumes the public API from `https://restful-api.dev/`.
@@ -8,6 +10,16 @@ It demonstrates:
 - Simple, reusable table UI components
 - Friendly handling of slow/upstream failures (including **HTTP 504 Gateway Timeout**) with a Retry button
 - Route-level loading UIs (`loading.tsx`)
+
+## Images
+
+### Main products page
+
+<img width="1435" height="500" alt="Screenshot 2026-03-31 at 15 34 07" src="https://github.com/user-attachments/assets/83347137-5180-43c6-8150-35824ba07142" />
+
+### Single product page
+
+<img width="1436" height="500" alt="Screenshot 2026-03-31 at 15 34 44" src="https://github.com/user-attachments/assets/487c9d9d-c357-4519-b31e-fb961e959c90" />
 
 ## Getting Started
 
